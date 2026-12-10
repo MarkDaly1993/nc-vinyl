@@ -4,3 +4,5 @@ __pycache__
 .env
 .env.development
 .env.test
+db/data/discogs_reponces_barcodes.json
+db/data/discogs_reponces_by_id.json
