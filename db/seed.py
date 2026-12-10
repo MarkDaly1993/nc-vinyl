@@ -10,8 +10,8 @@ def create_database_tables(connection):
         email VARCHAR(255) UNIQUE NOT NULL,
         password VARCHAR(255) NOT NULL,
         name? VARCHAR(255),
-        favourites? VARCHAR(255)[],
-        wishlist? VARCHAR(255)[]
+        favourites? INT[],
+        wishlist? INT[]
         );""")
 
     cursor.execute(

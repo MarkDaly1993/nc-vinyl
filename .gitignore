@@ -2,3 +2,5 @@
 .pytest_cache
 __pycache__
 .env
+db/data/discogs_reponces_barcodes.json
+db/data/discogs_reponces_by_id.json
