@@ -1,0 +1,32 @@
+[
+    {
+        "name": "John Doe",
+        "email": "johndoe123@fakemail.com",
+        "password": "password123"
+    },
+    {
+        "name": "Jane Doe",
+        "email": "janedoe123@fakemail.com",
+        "password": "fakepassword"
+    },
+    {
+        "name": "Guy Mann",
+        "email": "mannguy@lookout.com",
+        "password": "23july2005"
+    },
+    {
+        "name": "Justin Time",
+        "email": "justintime29@fakemail.com",
+        "password": "password"
+    },
+    {
+        "name": "Barbara Dwyer",
+        "email": "barbdwyer@lookout.com",
+        "password": "password123"
+    },
+    {
+        "name": "Paige Turner",
+        "email": "paigeturner@fakemail.com",
+        "password": "password123"
+    }
+]
