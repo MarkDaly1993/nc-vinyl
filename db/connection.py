@@ -1,5 +1,5 @@
 import os
-import psycopg_binary
+import psycopg2
 from dotenv import load_dotenv
 
 def get_connection():
@@ -10,7 +10,7 @@ def get_connection():
     if not os.getenv("PGDATABASE"):
         raise RuntimeError("PGDATABASE has not been set")
 
-    connection = psycopg_binary.connect(
+    connection = psycopg2.connect(
         host=os.getenv("PGHOST", "localhost"),
         port=os.getenv("PGPORT", "5432"),
         dbname=os.getenv("PGDATABASE"),
