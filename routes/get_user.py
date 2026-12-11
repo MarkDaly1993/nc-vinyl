@@ -1,6 +1,5 @@
 from fastapi import APIRouter, HTTPException, Depends
 from db.connection import get_connection
-import psycopg_binary
 
 router = APIRouter(prefix="/users", tags=["users"])
 
