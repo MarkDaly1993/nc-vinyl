@@ -1,4 +1,5 @@
 import psycopg2
+import json
 from connection import get_connection
 
 def create_database_tables(connection):
@@ -38,11 +39,25 @@ def drop_tables_if_they_exist(connection):
 def seed_data(file_path, connection):
     cursor= connection.cursor()
     with open (file_path) as file:
-        data = json.loads(file)
+        data = json.load(file)
         cursor.close()
         return data
 
-def 
+def seed_user_data(connection):
+    users_data = seed_data("db/data/users.json", connection)
+    cursor= connection.cursor()
+    for user in users_data:
+        statment = "INSERT INTO users (email, password, name) VALUES (%s, %s, %s);"
+        cursor.execute(statment, (user['email'], user['password'], user['name']))
+    cursor.close()
+
+def seed_user_collection(connection):
+    collection_data = seed_data("db/data/users_record_collections.json", connection)
+    cursor= connection.cursor()
+    for record in collection_data:
+        statment = "INSERT INTO users_record_collections (user_id, record_id) VALUES (%s, %s);"
+        cursor.execute(statment, (record['user_id'], record['record_id']))
+    cursor.close
 
 
 
@@ -51,6 +66,8 @@ def
 def seed(connection):
     drop_tables_if_they_exist(connection)
     create_database_tables(connection)
+    seed_user_data(connection)
+    seed_user_collection(connection)
     connection.commit()
 
 
