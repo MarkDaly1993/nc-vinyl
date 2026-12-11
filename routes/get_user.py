@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException, Depends
 from db.connection import get_connection
 
+
 router = APIRouter(prefix="/users", tags=["users"])
 
 @router.get("")

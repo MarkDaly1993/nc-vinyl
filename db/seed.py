@@ -1,3 +1,4 @@
+import psycopg
 import json
 from db.connection import get_connection
 
