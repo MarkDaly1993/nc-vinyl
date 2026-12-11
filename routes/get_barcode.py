@@ -8,6 +8,8 @@ import json
 
 barcode_router = APIRouter(prefix="/api/barrcode")
 
+load_dotenv(".env.devlopment")
+
 
 @barcode_router.get("/{barrcode}", status_code= 200)
 def get_record_by_barrcode(barrcode: int):
@@ -16,7 +18,8 @@ def get_record_by_barrcode(barrcode: int):
         raise HTTPException(status_code=400, detail=f"barrcode must be at least 7 digits long") 
     try:
         url = f"https://api.discogs.com/database/search?barcode={barrcode}"
-        header = {"Authorization" : f"Discogs key={os.getenv("DISCOGSKEY")}, secret={os.getenv("DISCOGSSECRET")}"}
+        header = {"User-Agent": os.getenv("DISCOGSUSERAGENT"),
+            "Authorization" : f"Discogs key={os.getenv("DISCOGSKEY")}, secret={os.getenv("DISCOGSSECRET")}"}
         response = requests.get(url, headers= header, timeout=10)
     except request.RequestException as e:
         raise HTTPException(status_code=502, detail=f"Couldn't reach Discogs: {e}")
