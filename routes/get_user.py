@@ -25,10 +25,10 @@ def get_user_id(user_id: str):
     try:
         user_id = int(user_id)
     except ValueError:
-        raise HTTPException(
-            status_code=400,
-            detail="User ID is not valid"
-        )
+        raise HTTPException(status_code=400, detail="User ID is not valid")
+
+    if user_id < 1:
+        raise HTTPException(status_code=400, detail="User ID is not valid")
 
     conn = get_connection()
     cursor = conn.cursor()
@@ -41,12 +41,12 @@ def get_user_id(user_id: str):
     )
 
     row = cursor.fetchone()
-
+    
     if row == None:
-        raise HTTPException(
-            status_code=404,
-            detail="User not found"
-            )
+        raise HTTPException(status_code=404, detail="User not found")
+
+    cursor.close()
+    conn.close()
 
     return {
         "user": 
