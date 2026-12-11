@@ -1,6 +1,6 @@
-import psycopg2
+import psycopg
 import json
-from connection import get_connection
+from db.connection import get_connection
 
 def create_database_tables(connection):
     cursor = connection.cursor()
