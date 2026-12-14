@@ -8,7 +8,7 @@ import json
 
 barcode_router = APIRouter(prefix="/api/barrcode")
 
-load_dotenv(".env.devlopment")
+load_dotenv(".env.development")
 
 
 @barcode_router.get("/{barrcode}", status_code= 200)
@@ -21,7 +21,7 @@ def get_record_by_barrcode(barrcode: int):
         header = {"User-Agent": os.getenv("DISCOGSUSERAGENT"),
             "Authorization" : f"Discogs key={os.getenv("DISCOGSKEY")}, secret={os.getenv("DISCOGSSECRET")}"}
         response = requests.get(url, headers= header, timeout=10)
-    except request.RequestException as e:
+    except requests.RequestException as e:
         raise HTTPException(status_code=502, detail=f"Couldn't reach Discogs: {e}")
     if response.status_code == 404:
         raise HTTPException(status_code=404, detail=f"no records found for barrcode:{barrcode}")
