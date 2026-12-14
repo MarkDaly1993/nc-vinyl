@@ -11,6 +11,7 @@ class Vinyl(BaseModel):
     genres: list[str] = Field(default_factory=list)
     cover_url: str | None = None
     thumb_url: str | None = None
+    record_id: int
 
     @classmethod
     def from_discogs(cls, data: dict[str, Any]) -> "Vinyl":
@@ -26,6 +27,7 @@ class Vinyl(BaseModel):
             genres=data.get("genres", []),
             cover_url=primary["uri"] if primary else None,
             thumb_url=data.get("thumb") or None,
+            record_id=data.get("id"),
         )
 
 
