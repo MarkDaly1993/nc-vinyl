@@ -47,7 +47,10 @@ def get_from_discogs(release_id: int) -> Vinyl:
 
 
 @collection_router.get("/{id}/collection")
-def get_collection(id: int) -> UserCollection:
+def get_collection(id: str) -> UserCollection:
+    if not id.isdigit():
+        raise HTTPException(status_code=400, detail="User id must be a number")
+    user_id = int(id)
     with get_connection() as conn:
         with conn.cursor(row_factory=dict_row) as crsr:
             crsr.execute("SELECT * FROM users WHERE id = %s", (id,))
@@ -56,7 +59,7 @@ def get_collection(id: int) -> UserCollection:
             crsr.execute(
                 """SELECT * FROM users_record_collections
             WHERE user_id = %s""",
-                (id,),
+                (user_id,),
             )
             collection = crsr.fetchall()
             conn.commit()

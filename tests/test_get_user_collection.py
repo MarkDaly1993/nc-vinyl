@@ -27,9 +27,10 @@ def test_get_collection_returns_empty_list_for_user_with_no_vinyl(client):
     assert response.status_code == 200
     assert response.json()["collection"] == []
 
-def test_get_collection_returns_422_for_non_numeric_id(client):
+def test_get_collection_returns_400_for_non_numeric_id(client):
     response = client.get("/api/users/abc/collection")
-    assert response.status_code == 422
+    assert response.status_code == 400
+    assert response.json()["detail"] == "User id must be a number"
 
 def test_get_collection_404_returns_error_message(client):
     response = client.get("/api/users/100/collection")
