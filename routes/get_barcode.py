@@ -23,14 +23,14 @@ def get_record_by_barrcode(barrcode: int):
         response = requests.get(url, headers= header, timeout=10)
     except requests.RequestException as e:
         raise HTTPException(status_code=502, detail=f"Couldn't reach Discogs: {e}")
-    if response.status_code == 404:
-        raise HTTPException(status_code=404, detail=f"no records found for barrcode:{barrcode}")
     data = response.json()
+    if len(data["results"]) == 0:
+        raise HTTPException(status_code=404, detail=f"no records with that barcode found")
     records = data["results"]
     record_list = []
     print(records)
     for record in records:
         title_artist= record['title'].split('-')
-        record_list.append({'id': record["id"], 'title': title_artist[0].strip(),'artist': title_artist[1].strip(), 'genre':record["genre"], "format":record["format"], "year": record["year"], "cover_image": record["cover_image"], "thumbnail": record["thumb"]})
+        record_list.append({'id': record["id"], 'artist': title_artist[0].strip(),'title': title_artist[1].strip(), 'genre':record["genre"], "format":record["format"], "year": record["year"], "cover_image": record["cover_image"], "thumbnail": record["thumb"]})
     return {"records": record_list}
     
