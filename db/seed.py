@@ -1,6 +1,12 @@
-import psycopg
+import os
+
 import json
 from db.connection import get_connection
+
+env = os.getenv("ENV", "development")
+
+test_data_prefix = "test_" if env == "test" else ""
+
 
 def create_database_tables(connection):
     cursor = connection.cursor()
@@ -44,7 +50,7 @@ def seed_data(file_path, connection):
         return data
 
 def seed_user_data(connection):
-    users_data = seed_data("db/data/users.json", connection)
+    users_data = seed_data(f"db/data/{test_data_prefix}users.json", connection)
     cursor= connection.cursor()
     for user in users_data:
         statment = "INSERT INTO users (email, password, name) VALUES (%s, %s, %s);"
@@ -52,7 +58,7 @@ def seed_user_data(connection):
     cursor.close()
 
 def seed_user_collection(connection):
-    collection_data = seed_data("db/data/users_record_collections.json", connection)
+    collection_data = seed_data(f"db/data/{test_data_prefix}users_record_collections.json", connection)
     cursor= connection.cursor()
     for record in collection_data:
         statment = "INSERT INTO users_record_collections (user_id, record_id) VALUES (%s, %s);"
