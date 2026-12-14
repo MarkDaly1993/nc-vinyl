@@ -6,18 +6,18 @@ from dotenv import load_dotenv
 import os
 import json
 
-barcode_router = APIRouter(prefix="/api/barrcode")
+barcode_router = APIRouter(prefix="/api/barcode")
 
 load_dotenv(".env.development")
 
 
-@barcode_router.get("/{barrcode}", status_code= 200)
-def get_record_by_barrcode(barrcode: int):
+@barcode_router.get("/{barcode}", status_code= 200)
+def get_record_by_barcode(barcode: int):
 
-    if len(str(barrcode)) <= 7:
-        raise HTTPException(status_code=400, detail=f"barrcode must be at least 7 digits long") 
+    if len(str(barcode)) <= 7:
+        raise HTTPException(status_code=400, detail=f"barcode must be at least 7 digits long") 
     try:
-        url = f"https://api.discogs.com/database/search?barcode={barrcode}"
+        url = f"https://api.discogs.com/database/search?barcode={barcode}"
         header = {"User-Agent": os.getenv("DISCOGSUSERAGENT"),
             "Authorization" : f"Discogs key={os.getenv("DISCOGSKEY")}, secret={os.getenv("DISCOGSSECRET")}"}
         response = requests.get(url, headers= header, timeout=10)
