@@ -9,7 +9,7 @@ def get_user_by_id(user_id: int):
     conn = get_connection()
     with conn.cursor(row_factory=dict_row) as curs:
         curs.execute(
-            "SELECT user_id, username, email, username FROM users WHERE user_id = %s;",
+            "SELECT id AS user_id, username FROM users WHERE id = %s;",
             (user_id,),
         )
         user = curs.fetchone()
@@ -21,3 +21,11 @@ def get_user_by_id(user_id: int):
             detail={"code": "Not Found", "message": "User not found"},
         )
     return User(**user)
+
+def get_user_email(user_id: int):
+    conn = get_connection()
+    with conn.cursor() as curs:
+        curs.execute("SELECT email FROM users WHERE user_id = %s;", (user_id,))
+        row = curs.fetchone()
+    conn.close()
+    return row[0] if row else None

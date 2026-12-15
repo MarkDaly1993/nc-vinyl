@@ -2,9 +2,9 @@ from fastapi import Depends, HTTPException
 from datetime import datetime, timezone, timedelta
 from utils.config import get_secret, ALGORITHM
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from models.get_user import get_user_by_id
+from models.user import get_user_by_id
 import jwt
-from custom_types.user import TokenUser 
+from custom_types.user import User 
 
 
 def create_access_token(id: int) -> str:

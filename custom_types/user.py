@@ -1,6 +1,5 @@
 from pydantic import EmailStr, BaseModel
 
 class User(BaseModel):
-    sub: str
-    email: EmailStr | None = None
+    user_id: str
     username: str | None = None
