@@ -7,6 +7,7 @@ from routes.get_collection import collection_router
 from routes.post_collection import post_collection_router
 from routes.auth_login import login_router
 from routes.auth_register import register_router
+from routes.get_me import auth_user_router
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from fastapi.encoders import jsonable_encoder
@@ -25,6 +26,7 @@ app.include_router(collection_router, prefix="/api")
 app.include_router(post_collection_router, prefix="/api")
 app.include_router(login_router, prefix="/api")
 app.include_router(register_router, prefix="/api")
+app.include_router(auth_user_router, prefix="/api")
 
 
 
