@@ -34,6 +34,4 @@ def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(
     except (jwt.PyJWTError, KeyError, ValueError):
         raise unauthorised
 
-    get_user_by_id(user_id)
-
-    return TokenUser(**payload)
+    return get_user_by_id(user_id)
