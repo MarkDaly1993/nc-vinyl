@@ -2,7 +2,9 @@ from fastapi import Depends, HTTPException
 from datetime import datetime, timezone, timedelta
 from utils.config import get_secret, ALGORITHM
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from models.user import get_user_by_id
 import jwt
+from custom_types.user import User 
 
 
 def create_access_token(id: int) -> str:
@@ -15,7 +17,7 @@ def create_access_token(id: int) -> str:
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
-def get_current_valid_user_id(credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme)):
+def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme)):
 
     unauthorised = HTTPException(
     status_code=401,
@@ -29,6 +31,7 @@ def get_current_valid_user_id(credentials: HTTPAuthorizationCredentials | None =
     try:
         payload = jwt.decode(credentials.credentials, get_secret(), [ALGORITHM])
         user_id = int(payload["sub"])
-    except:
+    except (jwt.PyJWTError, KeyError, ValueError):
         raise unauthorised
-    return user_id
+
+    return get_user_by_id(user_id)
