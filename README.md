@@ -45,6 +45,9 @@ DISCOGSSECRET=<your-secret>
 DISCOGSUSERAGENT=<your-user-agent>
 ```
 
+To create a JWT_SECRET run this line in the terminal: 
+python3 -c "import secrets; print(secrets.token_urlsafe(32))"
+
 ## Seeding the Development Database
 
 ```bash

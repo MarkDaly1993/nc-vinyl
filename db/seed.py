@@ -2,6 +2,7 @@ import os
 
 import json
 from db.connection import get_connection
+from utils.passwords import hash_password
 
 env = os.getenv("ENV", "development")
 
@@ -54,7 +55,7 @@ def seed_user_data(connection):
     cursor= connection.cursor()
     for user in users_data:
         statment = "INSERT INTO users (email, password, name) VALUES (%s, %s, %s);"
-        cursor.execute(statment, (user['email'], user['password'], user['name']))
+        cursor.execute(statment, (user['email'], hash_password(user['password']), user['name']))
     cursor.close()
 
 def seed_user_collection(connection):
