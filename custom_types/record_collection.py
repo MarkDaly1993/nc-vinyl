@@ -2,7 +2,6 @@ from typing import Any
 
 from pydantic import BaseModel, Field, HttpUrl
 
-
 class Vinyl(BaseModel):
     artist: str
     title: str
@@ -33,4 +32,3 @@ class Vinyl(BaseModel):
 
 class UserCollection(BaseModel):
     collection: list[Vinyl]
-    
