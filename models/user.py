@@ -25,7 +25,7 @@ def get_user_by_id(user_id: int):
 def get_user_email(user_id: int):
     conn = get_connection()
     with conn.cursor() as curs:
-        curs.execute("SELECT email FROM users WHERE user_id = %s;", (user_id,))
+        curs.execute("SELECT email FROM users WHERE id = %s;", (user_id,))
         row = curs.fetchone()
     conn.close()
     return row[0] if row else None
