@@ -5,6 +5,7 @@ from routes.get_user import router as user_router
 from routes.get_barcode import barcode_router
 from routes.get_collection import collection_router
 from routes.post_collection import post_collection_router
+from routes.get_map_data import map_router
 from routes.get_me import auth_user_router
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
@@ -23,6 +24,7 @@ app.include_router(barcode_router)
 app.include_router(collection_router, prefix="/api")
 app.include_router(post_collection_router, prefix="/api")
 app.include_router(auth_user_router, prefix="/api")
+app.include_router(map_router,prefix="/api")
 
 
 

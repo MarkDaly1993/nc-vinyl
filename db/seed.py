@@ -21,7 +21,8 @@ def create_database_tables(connection):
         password VARCHAR(255) NOT NULL,
         name VARCHAR(255),
         address VARCHAR(255) NOT NULL,
-        coords INT[],
+        lat FLOAT(8),
+        long FLOAT(8),
         favourites INT[],
         wishlist INT[]
     );""")
@@ -61,8 +62,8 @@ def seed_user_data(connection):
         print(user['address'])
         coords = geolocator.geocode(user["address"])
         print(str(coords.latitude)+', '+str(coords.longitude))
-        statement = "INSERT INTO users (email, password, name, address, coords) VALUES (%s, %s, %s, %s, %s);"
-        cursor.execute(statement, (user['email'], user['password'], user['name'], user['address'], [coords.latitude,coords.longitude]))
+        statement = "INSERT INTO users (email, password, name, address, lat, long) VALUES (%s, %s, %s, %s, %s, %s);"
+        cursor.execute(statement, (user['email'], user['password'], user['name'], user['address'], coords.latitude, coords.longitude))
     cursor.close()
 
 def seed_user_collection(connection):
