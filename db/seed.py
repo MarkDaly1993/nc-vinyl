@@ -78,7 +78,7 @@ def seed(connection):
 
 
 
-#if __name__== '__main__':
-connection = get_connection()
-seed(connection)
-connection.close()
+if __name__== '__main__':
+    connection = get_connection()
+    seed(connection)
+    connection.close()

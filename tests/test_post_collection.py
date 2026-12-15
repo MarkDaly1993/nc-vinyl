@@ -4,7 +4,7 @@ def test_post_collection_returns_201_response(client):
     assert response.status_code == 201
 
 def test_second_user_second_record_id(client):
-    response = client.post("/api/5/collection", json={"record_id": 8617629})
+    response = client.post("/api/4/collection", json={"record_id": 8617629})
     assert response.status_code == 201
 
 def test_invalid_user_id_returns_404_response(client):
