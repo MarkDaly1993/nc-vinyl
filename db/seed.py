@@ -3,6 +3,8 @@ import os
 import json
 from db.connection import get_connection
 
+from geopy.geocoders import Nominatim
+
 env = os.getenv("ENV", "development")
 
 test_data_prefix = "test_" if env == "test" else ""
@@ -18,6 +20,8 @@ def create_database_tables(connection):
         email VARCHAR(255) UNIQUE NOT NULL,
         password VARCHAR(255) NOT NULL,
         name VARCHAR(255),
+        address VARCHAR(255) NOT NULL,
+        coords INT[],
         favourites INT[],
         wishlist INT[]
     );""")
@@ -52,17 +56,21 @@ def seed_data(file_path, connection):
 def seed_user_data(connection):
     users_data = seed_data(f"db/data/{test_data_prefix}users.json", connection)
     cursor= connection.cursor()
+    geolocator = Nominatim(user_agent="nc-vinyl")
     for user in users_data:
-        statment = "INSERT INTO users (email, password, name) VALUES (%s, %s, %s);"
-        cursor.execute(statment, (user['email'], user['password'], user['name']))
+        print(user['address'])
+        coords = geolocator.geocode(user["address"])
+        print(str(coords.latitude)+', '+str(coords.longitude))
+        statement = "INSERT INTO users (email, password, name, address, coords) VALUES (%s, %s, %s, %s, %s);"
+        cursor.execute(statement, (user['email'], user['password'], user['name'], user['address'], [coords.latitude,coords.longitude]))
     cursor.close()
 
 def seed_user_collection(connection):
     collection_data = seed_data(f"db/data/{test_data_prefix}users_record_collections.json", connection)
     cursor= connection.cursor()
     for record in collection_data:
-        statment = "INSERT INTO users_record_collections (user_id, record_id) VALUES (%s, %s);"
-        cursor.execute(statment, (record['user_id'], record['record_id']))
+        statement = "INSERT INTO users_record_collections (user_id, record_id) VALUES (%s, %s);"
+        cursor.execute(statement, (record['user_id'], record['record_id']))
     cursor.close
 
 

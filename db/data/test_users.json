@@ -2,21 +2,25 @@
     {
         "name": "Test User One",
         "email": "user1@test.com",
-        "password": "password1"
+        "password": "password1",
+        "address": "Royal Observatory, Black Heath Ave, London SE10 8XJ"
     },
     {
         "name": "Test User Two",
         "email": "user2@test.com",
-        "password": "password2"
+        "password": "password2",
+        "address": "Royal Observatory, Black Heath Ave, London SE10 8XJ"
     },
     {
         "name": "Test User Three",
         "email": "user3@test.com",
-        "password": "password3"
+        "password": "password3",
+        "address": "Royal Observatory, Black Heath Ave, London SE10 8XJ"
     },
     {
         "name": "Test User Four",
         "email": "user4@test.com",
-        "password": "password4"
+        "password": "password4",
+        "address": "Royal Observatory, Black Heath Ave, London SE10 8XJ"
     }
 ]
