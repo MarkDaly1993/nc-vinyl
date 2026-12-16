@@ -58,12 +58,17 @@ def seed_user_data(connection):
     users_data = seed_data(f"db/data/{test_data_prefix}users.json", connection)
     cursor= connection.cursor()
     geolocator = Nominatim(user_agent="nc-vinyl")
+    test_coords_tracker = 0
     for user in users_data:
-        print(user['address'])
-        coords = geolocator.geocode(user["address"])
-        print(str(coords.latitude)+', '+str(coords.longitude))
+        coords = {}
+        if os.getenv('ENV') == 'test':
+            coords = {'latitude':51.4779+test_coords_tracker,'longitude':-0.0015+test_coords_tracker}   
+            test_coords_tracker += 1 # set coords manually for test data, to avoid reliance on external resource
+        else:
+            location = geolocator.geocode(user["address"])
+            coords = {'latitude':location.latitude,'longitude':location.longitude}
         statement = "INSERT INTO users (email, password, name, address, lat, long) VALUES (%s, %s, %s, %s, %s, %s);"
-        cursor.execute(statement, (user['email'], user['password'], user['name'], user['address'], coords.latitude, coords.longitude))
+        cursor.execute(statement, (user['email'], user['password'], user['name'], user['address'], coords['latitude'], coords['longitude']))
     cursor.close()
 
 def seed_user_collection(connection):
