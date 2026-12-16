@@ -12,6 +12,7 @@ class RegisterRequest(BaseModel):
     email: str | None = None
     username: str | None = None
     password: str | None = None
+    address: str | None = None
 
 @register_router.post("/register", status_code=201)
 def auth_register(body: RegisterRequest):
@@ -29,11 +30,11 @@ def auth_register(body: RegisterRequest):
     try:
         cursor.execute(
                 """INSERT INTO users
-                (name, email, username, password)
+                (name, email, password, address)
                 VALUES
                 (%s, %s, %s, %s)
-                RETURNING id, name, email, username;""",
-                (body.name, body.email, body.username, hashed),
+                RETURNING id, name, email, address;""",
+                (body.name, body.email, hashed, body.address),
             )
     except psycopg.errors.UniqueViolation:
         conn.rollback()
@@ -50,5 +51,6 @@ def auth_register(body: RegisterRequest):
             "name": row[1],
             "email": row[2],
             "username": row[3]
+            "address": row[3]
         }
     }

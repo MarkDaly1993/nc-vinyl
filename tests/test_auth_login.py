@@ -1,6 +1,6 @@
 
 def test_login_success(client):
-    response = client.post("api/auth/login", json={"email": "user1@test.com", "password": "password1"})
+    response = client.post("api/auth/login", json={"email": "test_user_1@email.com", "password": "pwd"})
     assert response.status_code == 200
 
 def test_incorrect_email_and_incorrect_password_return_401(client):

@@ -6,3 +6,4 @@ __pycache__
 .env.test
 db/data/discogs_reponces_barcodes.json
 db/data/discogs_reponces_by_id.json
+installed.txt

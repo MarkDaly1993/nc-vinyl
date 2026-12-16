@@ -34,7 +34,7 @@ def get_user_id(user_id: str):
     cursor = conn.cursor()
 
     cursor.execute(
-        """SELECT id, name, favourites, wishlist
+        """SELECT id, name, favourites, wishlist, long, lat
         FROM users
         WHERE id = %s;""",
         (user_id, )
@@ -53,5 +53,7 @@ def get_user_id(user_id: str):
         {"user_id": row[0],
         "name": row[1],
         "favourites": row[2],
-        "wishlist": row[3]}
+        "wishlist": row[3],
+        "long": row[4],
+        "lat": row[5]}
         }
