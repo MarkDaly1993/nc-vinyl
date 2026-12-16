@@ -1,7 +1,6 @@
 from fastapi import HTTPException
 from psycopg.rows import dict_row
 from db.connection import get_connection
-from custom_types.user import User
 
 
 def get_user_by_id(user_id: int):
@@ -20,7 +19,7 @@ def get_user_by_id(user_id: int):
             status_code=404,
             detail={"code": "Not Found", "message": "User not found"},
         )
-    return User(**user)
+    return user
 
 def get_user_email(user_id: int):
     conn = get_connection()
