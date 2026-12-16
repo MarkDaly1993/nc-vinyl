@@ -30,11 +30,11 @@ def auth_register(body: RegisterRequest):
     try:
         cursor.execute(
                 """INSERT INTO users
-                (name, email, password, address)
+                (name, email, password, username, address)
                 VALUES
-                (%s, %s, %s, %s)
-                RETURNING id, name, email, address;""",
-                (body.name, body.email, hashed, body.address),
+                (%s, %s, %s, %s, %s)
+                RETURNING id, name, email, username, address;""",
+                (body.username, body.name, body.email, hashed, body.address),
             )
     except psycopg.errors.UniqueViolation:
         conn.rollback()
@@ -50,7 +50,7 @@ def auth_register(body: RegisterRequest):
             "id": row[0],
             "name": row[1],
             "email": row[2],
-            "username": row[3]
-            "address": row[3]
+            "username": row[3],
+            "address": row[4]
         }
     }
