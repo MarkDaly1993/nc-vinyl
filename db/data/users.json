@@ -2,31 +2,37 @@
     {
         "name": "John Doe",
         "email": "johndoe123@fakemail.com",
-        "password": "password123"
+        "password": "password123",
+        "address": "14 Baker Street, London NW1 6XE"
     },
     {
         "name": "Jane Doe",
         "email": "janedoe123@fakemail.com",
-        "password": "fakepassword"
+        "password": "fakepassword",
+        "address": "27 Brick Lane, London E1 6QL"
     },
     {
         "name": "Guy Mann",
         "email": "mannguy@lookout.com",
-        "password": "23july2005"
+        "password": "23july2005",
+        "address": "8 Portobello Road, London W11 3DB"
     },
     {
         "name": "Justin Time",
         "email": "justintime29@fakemail.com",
-        "password": "password"
+        "password": "password",
+        "address": "52 Camden High Street, London NW1 0JH"
     },
     {
         "name": "Barbara Dwyer",
         "email": "barbdwyer@lookout.com",
-        "password": "password123"
+        "password": "password123",
+        "address": "103 Kings Road, London SW3 4PL"
     },
     {
         "name": "Paige Turner",
         "email": "paigeturner@fakemail.com",
-        "password": "password123"
+        "password": "password123",
+        "address": "31 Electric Avenue, London SW9 8JX"
     }
 ]

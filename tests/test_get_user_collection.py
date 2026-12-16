@@ -5,7 +5,7 @@ def test_get_collection_returns_200_when_sucessfull(client):
     assert response.status_code == 200
 
 def test_get_collection_returns_404_when_user_id_not_found(client):
-    response = client.get("api/users/100/collection")
+    response = client.get("api/users/100000/collection")
     assert response.status_code == 404
 
 def test_get_collection_returns_list_collection_dict(client):
@@ -33,7 +33,7 @@ def test_get_collection_returns_400_for_non_numeric_id(client):
     assert response.json()["detail"] == "User id must be a number"
 
 def test_get_collection_404_returns_error_message(client):
-    response = client.get("/api/users/100/collection")
+    response = client.get("/api/users/1000000/collection")
     assert response.json() == {"detail": "User not found"}
 
 def test_get_collection_returns_only_that_users_vinyl(client):

@@ -5,6 +5,7 @@ from routes.get_user import router as user_router
 from routes.get_barcode import barcode_router
 from routes.get_collection import collection_router
 from routes.post_collection import post_collection_router
+from routes.get_map_data import map_router
 from routes.get_feed import feed_router
 from routes.auth_login import login_router
 from routes.auth_register import register_router
@@ -29,6 +30,7 @@ app.include_router(feed_router, prefix="/api")
 app.include_router(login_router, prefix="/api")
 app.include_router(register_router, prefix="/api")
 app.include_router(auth_user_router, prefix="/api")
+app.include_router(map_router,prefix="/api")
 
 
 
