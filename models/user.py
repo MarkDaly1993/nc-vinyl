@@ -1,7 +1,6 @@
 from fastapi import HTTPException
 from psycopg.rows import dict_row
 from db.connection import get_connection
-from custom_types.user import User
 
 
 def get_user_by_id(user_id: int):

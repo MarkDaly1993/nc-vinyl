@@ -16,7 +16,6 @@ def test_me_returns_current_user(client):
 
     assert response.status_code == 200
     user = response.json()["user"]
-    print(user)
     assert user["user_id"] == 1
     assert "username" in user
     assert "email" in user
