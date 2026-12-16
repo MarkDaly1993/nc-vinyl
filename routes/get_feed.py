@@ -35,7 +35,7 @@ def get_feed():
             # display that feed item but with failed to load or just not display the feed item at all?
 
         feed_items.append({
-            "id": entry_id
+            "id": entry_id,
             "user_id": user_id,
             "date_added": date_added,
             "vinyl": vinyl
