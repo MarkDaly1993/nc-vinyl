@@ -35,13 +35,12 @@ def auth_register(body: RegisterRequest):
                 RETURNING id, name, email, username;""",
                 (body.name, body.email, body.username, hashed),
             )
-        
     except psycopg.errors.UniqueViolation:
         conn.rollback()
         raise HTTPException(status_code=409, detail="Email or username already registered")
     
     row = cursor.fetchone()
-    
+    conn.commit()
     cursor.close()
     conn.close()
 
