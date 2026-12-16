@@ -1,8 +1,8 @@
 
 new_users = {
-    "new_user_one": {"name": "Robert Pattinson", "email": "rpatzzz@fakemail.com", "password": "twilight4life"},
-    "new_user_two": {"name": "Florence Pugh", "email": "flopugh@fakemail.com", "password": "password123"},
-    "new_user_three": {"name": "David Beckham", "email": "dbecks@fakemail.com", "password": "password123"}
+    "new_user_one": {"name": "Robert Pattinson", "email": "rpatzzz@fakemail.com", "password": "twilight4life", "address": "10 Downing Street"},
+    "new_user_two": {"name": "Florence Pugh", "email": "flopugh@fakemail.com", "password": "password123", "address": "10 Downing Street"},
+    "new_user_three": {"name": "David Beckham", "email": "dbecks@fakemail.com", "password": "password123", "address": "10 Downing Street"}
     }
 
 def test_auth_register_creates_user_and_returns_201(client):
