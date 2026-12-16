@@ -20,7 +20,7 @@ def get_user_by_id(user_id: int):
             status_code=404,
             detail={"code": "Not Found", "message": "User not found"},
         )
-    return User(**user)
+    return user
 
 def get_user_email(user_id: int):
     conn = get_connection()
