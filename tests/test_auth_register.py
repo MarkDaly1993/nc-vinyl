@@ -1,8 +1,9 @@
 
 new_users = {
-    "new_user_one": {"name": "Robert Pattinson", "email": "rpatzzz@fakemail.com", "password": "twilight4life"},
-    "new_user_two": {"name": "Florence Pugh", "email": "flopugh@fakemail.com", "password": "password123"},
-    "new_user_three": {"name": "David Beckham", "email": "dbecks@fakemail.com", "password": "password123"}
+    "new_user_one": {"name": "Robert Pattinson", "email": "rpatzzz@fakemail.com", "username": "robertp","password": "twilight4life"},
+    "new_user_two": {"name": "Florence Pugh", "email": "flopugh@fakemail.com", "username": "flop", "password": "password123"},
+    "new_user_three": {"name": "David Beckham", "email": "dbecks@fakemail.com", "username": "davidb", "password": "password123"},
+    "new_user_four": {"name": "Robert Pattinson", "email": "rpatzzz@fakemail.com", "username": "robertp","password": "twilight4life"}
     }
 
 def test_auth_register_creates_user_and_returns_201(client):
@@ -15,7 +16,10 @@ def test_auth_register_does_not_return_password_in_response(client):
     assert "password" not in json
 
 def test_auth_register_returns_409_for_email_already_in_use(client):
-    response = client.post("/api/auth/register", json=new_users["new_user_one"])
+    client.post("/api/auth/register", json=new_users["new_user_one"])
+
+    response = client.post("/api/auth/register", json=new_users["new_user_four"])
+
     assert response.status_code == 409
 
 def test_auth_register_returns_400_for_empty_fields(client):
