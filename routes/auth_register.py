@@ -10,12 +10,13 @@ register_router = APIRouter(prefix="/auth", tags=["auth"])
 class RegisterRequest(BaseModel):
     name: str | None = None
     email: str | None = None
+    username: str | None = None
     password: str | None = None
 
 @register_router.post("/register", status_code=201)
 def auth_register(body: RegisterRequest):
 
-    if not body.name or not body.email or not body.password:
+    if not body.name or not body.email or not body.username or not body.password:
         raise HTTPException(
             status_code=400,
             detail="Email and password are required"
@@ -28,18 +29,19 @@ def auth_register(body: RegisterRequest):
     try:
         cursor.execute(
                 """INSERT INTO users
-                (name, email, password)
+                (name, email, username, password)
                 VALUES
-                (%s, %s, %s)
-                RETURNING id, name, email;""",
-                (body.name, body.email, hashed),
+                (%s, %s, %s, %s)
+                RETURNING id, name, email, username;""",
+                (body.name, body.email, body.username, hashed),
             )
+        
     except psycopg.errors.UniqueViolation:
         conn.rollback()
-        raise HTTPException(status_code=409, detail="Email already registered")
+        raise HTTPException(status_code=409, detail="Email or username already registered")
     
     row = cursor.fetchone()
-    conn.commit()
+    
     cursor.close()
     conn.close()
 
@@ -47,6 +49,7 @@ def auth_register(body: RegisterRequest):
         "user": {
             "id": row[0],
             "name": row[1],
-            "email": row[2]
+            "email": row[2],
+            "username": row[3]
         }
     }
