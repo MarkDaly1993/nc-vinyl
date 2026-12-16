@@ -17,6 +17,7 @@ def create_database_tables(connection):
     """CREATE TABLE users (
         id SERIAL PRIMARY KEY,
         email VARCHAR(255) UNIQUE NOT NULL,
+        username VARCHAR(255) UNIQUE NOT NULL,
         password VARCHAR(255) NOT NULL,
         name VARCHAR(255),
         favourites INT[],
@@ -54,8 +55,8 @@ def seed_user_data(connection):
     users_data = seed_data(f"db/data/{test_data_prefix}users.json", connection)
     cursor= connection.cursor()
     for user in users_data:
-        statment = "INSERT INTO users (email, password, name) VALUES (%s, %s, %s);"
-        cursor.execute(statment, (user['email'], hash_password(user['password']), user['name']))
+        statement = "INSERT INTO users (email, username, password, name) VALUES (%s, %s, %s, %s);"
+        cursor.execute(statement, (user['email'], user['username'], hash_password(user['password']), user['name']))
     cursor.close()
 
 def seed_user_collection(connection):
@@ -79,7 +80,7 @@ def seed(connection):
 
 
 
-#if __name__== '__main__':
-connection = get_connection()
-seed(connection)
-connection.close()
+if __name__== '__main__':
+    connection = get_connection()
+    seed(connection)
+    connection.close()

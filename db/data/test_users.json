@@ -1,22 +1,26 @@
 [
-    {
-        "name": "Test User One",
-        "email": "user1@test.com",
-        "password": "password1"
-    },
-    {
-        "name": "Test User Two",
-        "email": "user2@test.com",
-        "password": "password2"
-    },
-    {
-        "name": "Test User Three",
-        "email": "user3@test.com",
-        "password": "password3"
-    },
-    {
-        "name": "Test User Four",
-        "email": "user4@test.com",
-        "password": "password4"
-    }
+  {
+    "name": "Test User One",
+    "email": "user1@test.com",
+    "username": "testuserone",
+    "password": "password1"
+  },
+  {
+    "name": "Test User Two",
+    "email": "user2@test.com",
+    "username": "testusertwo",
+    "password": "password2"
+  },
+  {
+    "name": "Test User Three",
+    "email": "user3@test.com",
+    "username": "testuserthree",
+    "password": "password3"
+  },
+  {
+    "name": "Test User Four",
+    "email": "user4@test.com",
+    "username": "testuserfour",
+    "password": "password4"
+  }
 ]
