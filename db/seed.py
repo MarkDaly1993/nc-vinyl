@@ -2,6 +2,7 @@ import os
 
 import json
 from db.connection import get_connection
+from utils.passwords import hash_password
 
 from geopy.geocoders import Nominatim
 
@@ -78,6 +79,9 @@ def seed_user_data(connection):
             coords = {'latitude':location.latitude,'longitude':location.longitude}
             statement = "INSERT INTO users (email, password, name, address, lat, long) VALUES (%s, %s, %s, %s, %s, %s);"
             cursor.execute(statement, (user['email'], user['password'], user['name'], user['address'], coords['latitude'], coords['longitude']))
+    for user in users_data:
+        statment = "INSERT INTO users (email, password, name) VALUES (%s, %s, %s);"
+        cursor.execute(statment, (user['email'], hash_password(user['password']), user['name']))
     cursor.close()
 
 def seed_user_collection(connection):
