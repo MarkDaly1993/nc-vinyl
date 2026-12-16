@@ -59,16 +59,25 @@ def seed_user_data(connection):
     cursor= connection.cursor()
     geolocator = Nominatim(user_agent="nc-vinyl")
     test_coords_tracker = 0
-    for user in users_data:
-        coords = {}
-        if os.getenv('ENV') == 'test':
-            coords = {'latitude':51.4779+test_coords_tracker,'longitude':-0.0015+test_coords_tracker}   
+    if os.getenv('ENV') == 'test':
+        for x in range(100):
+            user = {
+                'email':f'test_user_{x}@email.com',
+                'password':'pwd',
+                'name':f'name{x}',
+                'address':f'no. {x}, Testing House, Test Street, Test Town',
+                'latitude':51.4779+test_coords_tracker,
+                'longitude':-0.0015+test_coords_tracker
+            }
+            statement = "INSERT INTO users (email, password, name, address, lat, long) VALUES (%s, %s, %s, %s, %s, %s);"
+            cursor.execute(statement, (user['email'], user['password'], user['name'], user['address'], user['latitude'], user['longitude']))
             test_coords_tracker += 1 # set coords manually for test data, to avoid reliance on external resource
-        else:
+    else:
+        for user in users_data:
             location = geolocator.geocode(user["address"])
             coords = {'latitude':location.latitude,'longitude':location.longitude}
-        statement = "INSERT INTO users (email, password, name, address, lat, long) VALUES (%s, %s, %s, %s, %s, %s);"
-        cursor.execute(statement, (user['email'], user['password'], user['name'], user['address'], coords['latitude'], coords['longitude']))
+            statement = "INSERT INTO users (email, password, name, address, lat, long) VALUES (%s, %s, %s, %s, %s, %s);"
+            cursor.execute(statement, (user['email'], user['password'], user['name'], user['address'], coords['latitude'], coords['longitude']))
     cursor.close()
 
 def seed_user_collection(connection):

@@ -9,6 +9,10 @@ def test_get_20_closest_users_returns_list_of_users_with_location_data_if_not_au
         assert 'long' in r.keys()
         assert 'lat' in r.keys()
 
+def test_get_20_closest_users_returns_exactly_20_users():
+    result = get_20_closest_users()
+    assert len(result['users']) == 20
+
 def test_get_20_closest_users_returns_users_in_order_of_proximity():
     '''test user data created in order of proximity, so ordering by proximity should return user ids in order'''
     results = get_20_closest_users()['users']
