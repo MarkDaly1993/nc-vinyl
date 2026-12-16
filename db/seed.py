@@ -71,17 +71,14 @@ def seed_user_data(connection):
                 'longitude':-0.0015+test_coords_tracker
             }
             statement = "INSERT INTO users (email, password, name, address, lat, long) VALUES (%s, %s, %s, %s, %s, %s);"
-            cursor.execute(statement, (user['email'], user['password'], user['name'], user['address'], user['latitude'], user['longitude']))
+            cursor.execute(statement, (user['email'], hash_password(user['password']), user['name'], user['address'], user['latitude'], user['longitude']))
             test_coords_tracker += 1 # set coords manually for test data, to avoid reliance on external resource
     else:
         for user in users_data:
             location = geolocator.geocode(user["address"])
             coords = {'latitude':location.latitude,'longitude':location.longitude}
             statement = "INSERT INTO users (email, password, name, address, lat, long) VALUES (%s, %s, %s, %s, %s, %s);"
-            cursor.execute(statement, (user['email'], user['password'], user['name'], user['address'], coords['latitude'], coords['longitude']))
-    for user in users_data:
-        statment = "INSERT INTO users (email, password, name) VALUES (%s, %s, %s);"
-        cursor.execute(statment, (user['email'], hash_password(user['password']), user['name']))
+            cursor.execute(statement, (user['email'], hash_password(user['password']), user['name'], user['address'], coords['latitude'], coords['longitude']))
     cursor.close()
 
 def seed_user_collection(connection):
