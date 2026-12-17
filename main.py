@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from db.seed import  seed
+from exceptions import AddressNotFoundError
 from routes.get_user import router as user_router
 from routes.get_barcode import barcode_router
 from routes.get_collection import collection_router
@@ -41,6 +42,14 @@ def validation_exception_handler(request: Request, exc:RequestValidationError):
         status_code=400,
         content = jsonable_encoder({'code': '400', 'message': 'Invalid Entry'})
     )
+
+@app.exception_handler(AddressNotFoundError)
+def address_exception_handler(request: Request, exc:AddressNotFoundError):
+    return JSONResponse(
+        status_code=exc.code,
+        content=jsonable_encoder({'code': exc.code, 'message': exc.message})
+    )
+
 
 def main():
     seed()
