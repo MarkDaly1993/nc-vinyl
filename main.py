@@ -10,6 +10,7 @@ from routes.get_feed import feed_router
 from routes.auth_login import login_router
 from routes.auth_register import register_router
 from routes.get_me import auth_user_router
+from routes.get_record import record_router
 from routes.patch_is_public import privacy_router
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
@@ -32,6 +33,7 @@ app.include_router(login_router, prefix="/api")
 app.include_router(register_router, prefix="/api")
 app.include_router(auth_user_router, prefix="/api")
 app.include_router(map_router,prefix="/api")
+app.include_router(record_router,prefix="/api")
 app.include_router(privacy_router, prefix="/api")
 
 
