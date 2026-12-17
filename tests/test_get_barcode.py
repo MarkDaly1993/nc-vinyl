@@ -40,7 +40,7 @@ def test_split_function_splits_name_correctly_when_given_artist_name_with_hyphen
     assert split_data[0] == "Jay-Z"
     assert split_data[1] == "An album title"
 
-def test_split_function_splits_name_correctly_when_given_artist_name_with_hyphen():
+def test_split_function_splits_name_correctly_when_given_artist_name_without_hyphen():
     data = "Megadeth - Symphony of destruction"
     split_data = split_title(data)
     assert split_data[0] == "Megadeth"
