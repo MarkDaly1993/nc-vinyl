@@ -18,7 +18,7 @@ class CollectionEntry(BaseModel):
     date_added: str
     record: Vinyl
 
-@post_collection_router.post("/{user_id}/collection", status_code=201)
+@post_collection_router.post("/me/collection", status_code=201)
 def post_collection(body: CreateCollection, user=Depends(get_current_user) ) -> CollectionEntry:
 
     user_id = user["user_id"]
