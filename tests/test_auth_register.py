@@ -1,9 +1,9 @@
 
 new_users = {
-    "new_user_one": {"name": "Robert Pattinson", "email": "rpatzzz@fakemail.com", "username": "robertp","password": "twilight4life", "address": "3160 Canyon Lake Dr, Los Angeles, CA"},
-    "new_user_two": {"name": "Florence Pugh", "email": "flopugh@fakemail.com", "username": "flop", "password": "password123", "address": "3160 Canyon Lake Dr, Los Angeles, CA"},
-    "new_user_three": {"name": "David Beckham", "email": "dbecks@fakemail.com", "username": "davidb", "password": "password123", "address": "3160 Canyon Lake Dr, Los Angeles, CA"},
-    "new_user_four": {"name": "Robert Pattinson", "email": "rpatzzz@fakemail.com", "username": "robertp","password": "twilight4life", "address": "3160 Canyon Lake Dr, Los Angeles, CA"}
+    "new_user_one": {"name": "Robert Pattinson", "email": "rpatzzz@fakemail.com", "username": "robertp","password": "twilight4life", "address": "3160 Canyon Lake Dr, Los Angeles, CA", "is_public": True},
+    "new_user_two": {"name": "Florence Pugh", "email": "flopugh@fakemail.com", "username": "flop", "password": "password123", "address": "3160 Canyon Lake Dr, Los Angeles, CA", "is_public": True},
+    "new_user_three": {"name": "David Beckham", "email": "dbecks@fakemail.com", "username": "davidb", "password": "password123", "address": "3160 Canyon Lake Dr, Los Angeles, CA", "is_public": True},
+    "new_user_four": {"name": "Robert Pattinson", "email": "rpatzzz@fakemail.com", "username": "robertp","password": "twilight4life", "address": "3160 Canyon Lake Dr, Los Angeles, CA", "is_public": True}
     }
 
 def test_auth_register_creates_user_and_returns_201(client):
