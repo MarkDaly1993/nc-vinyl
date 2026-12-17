@@ -3,36 +3,42 @@
     "name": "John Doe",
     "email": "johndoe123@fakemail.com",
     "username": "johndoe",
-    "password": "password123"
+    "password": "password123",
+    "address": "Cambridge, UK"
   },
   {
     "name": "Jane Doe",
     "email": "janedoe123@fakemail.com",
     "username": "janedoe",
-    "password": "fakepassword"
+    "password": "fakepassword",
+    "address": "Bristol, UK"
   },
   {
     "name": "Guy Mann",
     "email": "mannguy@lookout.com",
     "username": "guymann",
-    "password": "23july2005"
+    "password": "23july2005",
+    "address": "Edinburgh, UK"
   },
   {
     "name": "Justin Time",
     "email": "justintime29@fakemail.com",
     "username": "justintime",
-    "password": "password"
+    "password": "password",
+    "address": "Liverpool, UK"
   },
   {
     "name": "Barbara Dwyer",
     "email": "barbdwyer@lookout.com",
     "username": "barbaradwyer",
-    "password": "password123"
+    "password": "password123",
+    "address": "Manchester, UK"
   },
   {
     "name": "Paige Turner",
     "email": "paigeturner@fakemail.com",
     "username": "paigeturner",
-    "password": "password123"
+    "password": "password123",
+    "address": "Glasgow, UK"
   }
 ]
