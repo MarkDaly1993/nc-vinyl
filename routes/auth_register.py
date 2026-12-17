@@ -34,7 +34,7 @@ def auth_register(body: RegisterRequest):
                 VALUES
                 (%s, %s, %s, %s, %s)
                 RETURNING id, name, email, username, address;""",
-                (body.username, body.name, body.email, hashed, body.address),
+                (body.name,body.email,hashed,body.username,body.address),
             )
     except psycopg.errors.UniqueViolation:
         conn.rollback()

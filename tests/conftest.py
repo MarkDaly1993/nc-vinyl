@@ -24,6 +24,16 @@ def seed_test_db():
 def client():
     return TestClient(app)
 
+import jwt
+from utils.config import get_secret, ALGORITHM
+
+@pytest.fixture
+def auth_for():
+    def _auth(user_id):
+        token = jwt.encode({"sub": str(user_id)}, get_secret(), algorithm=ALGORITHM)
+        return {"Authorization": f"Bearer {token}"}
+    return _auth
+
 @pytest.fixture
 def feed_test_data():
     conn = get_connection()

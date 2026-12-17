@@ -37,7 +37,8 @@ def create_database_tables(connection):
         FOREIGN KEY (user_id)
         REFERENCES users(id),
         record_id INT,
-        date_added TIMESTAMPTZ DEFAULT NOW()
+        date_added TIMESTAMPTZ DEFAULT NOW(),
+        CONSTRAINT unique_user_record UNIQUE (user_id, record_id)
     );"""
     )
 
