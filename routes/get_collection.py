@@ -2,7 +2,7 @@ import json
 import os
 
 from dotenv import load_dotenv
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 
 from psycopg.rows import dict_row
 
@@ -13,6 +13,7 @@ from custom_types.record_collection import UserCollection, Vinyl
 from db.connection import get_connection
 
 from routes.get_user import router as collection_router
+from utils.auth import get_optional_user_id
 
 load_dotenv(".env.development")
 
@@ -47,15 +48,18 @@ def get_from_discogs(release_id: int) -> Vinyl:
 
 
 @collection_router.get("/{id}/collection")
-def get_collection(id: str) -> UserCollection:
+def get_collection(id: str, user_auth_id=Depends(get_optional_user_id)) -> UserCollection:
     if not id.isdigit():
         raise HTTPException(status_code=400, detail="User id must be a number")
     user_id = int(id)
     with get_connection() as conn:
         with conn.cursor(row_factory=dict_row) as crsr:
             crsr.execute("SELECT * FROM users WHERE id = %s", (id,))
-            if crsr.fetchone() is None:
+            result = crsr.fetchone()
+            if result is None:
                 raise HTTPException(status_code=404, detail="User not found")
+            if result['is_public'] == False and result['id'] != user_auth_id:
+                raise HTTPException(status_code=401, detail="Unauthorised: Private user profile")
             crsr.execute(
                 """SELECT * FROM users_record_collections
             WHERE user_id = %s""",
