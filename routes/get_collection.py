@@ -20,14 +20,8 @@ load_dotenv(".env.development")
 key = os.getenv("DISCOGSKEY")
 secret = os.getenv("DISCOGSSECRET")
 
-
-def get_from_discogs(release_id: int) -> Vinyl:
-    """
-    gets the Vinyl info for a certain vinyl with release_id as paramater
-
-    @PARAMS: release_id: int
-    @PERMISSION: public
-    """
+def fetch_discogs_release(release_id: int) -> dict:
+    """Fetches raw Discogs /releases/{id} JSON"""
     url = f"https://api.discogs.com/releases/{release_id}"
     headers = {
         "User-Agent": "exiiraVinyl/0.1",
@@ -44,7 +38,16 @@ def get_from_discogs(release_id: int) -> Vinyl:
     if not res.ok:
         raise HTTPException(status_code=502, detail=f"Discogs error {res.status_code}")
 
-    return Vinyl.from_discogs(res.json())
+    return res.json()
+
+def get_from_discogs(release_id: int) -> Vinyl:
+    """
+    gets the Vinyl info for a certain vinyl with release_id as paramater
+
+    @PARAMS: release_id: int
+    @PERMISSION: public
+    """
+    return Vinyl.from_discogs(fetch_discogs_release(release_id))
 
 
 @collection_router.get("/{id}/collection")

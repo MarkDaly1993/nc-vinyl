@@ -29,6 +29,23 @@ class Vinyl(BaseModel):
             record_id=data.get("id"),
         )
 
+class Track(BaseModel):
+    position: str
+    title: str
+    duration: str | None = None
+
+class VinylDetails(Vinyl):
+    tracklist: list[Track] = Field(default_factory=list)
+
+    @classmethod
+    def from_discogs(cls, data: dict[str, Any]) -> "VinylDetails":
+        base = Vinyl.from_discogs(data)
+        tracks = [
+            Track(position=t.get("position", ""), title=t["title"], duration=t.get("duration") or None)
+            for t in data.get("tracklist", [])
+            if t.get("type_") == "track"
+        ]
+        return cls(**base.model_dump(), tracklist=tracks)
 
 class UserCollection(BaseModel):
     collection: list[Vinyl]
