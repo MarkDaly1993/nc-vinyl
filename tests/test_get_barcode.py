@@ -1,5 +1,7 @@
 import json
 
+from routes.get_barcode import split_title
+
 
 def test_get_barcode_returns_a_200_if_successful(client):
     response = client.get("api/barcode/0254788524")
@@ -32,3 +34,14 @@ def test_a_correct_barcode_with_multiple_matches_returns_all_those_results(clien
     body = response.json()
     assert len(body["records"]) > 1
 
+def test_split_function_splits_name_correctly_when_given_artist_name_with_hyphen():
+    data = "Jay-Z - An album title"
+    split_data = split_title(data)
+    assert split_data[0] == "Jay-Z"
+    assert split_data[1] == "An album title"
+
+def test_split_function_splits_name_correctly_when_given_artist_name_without_hyphen():
+    data = "Megadeth - Symphony of destruction"
+    split_data = split_title(data)
+    assert split_data[0] == "Megadeth"
+    assert split_data[1] == "Symphony of destruction"
