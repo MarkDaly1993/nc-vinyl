@@ -25,10 +25,22 @@ def get_20_closest_users(user_id=Depends(get_optional_user_id)):
         with conn.cursor(row_factory=dict_row) as cursor:    
             cursor.execute(
                 'SELECT id, username, address, lat, long FROM users '\
+                'WHERE is_public '\
                 'ORDER BY SQRT((POWER(%s-long,2))+(POWER(%s-lat,2))) '\
                 'LIMIT 21',
                 (coords['long'],coords['lat'])
             )
             results = cursor.fetchall()
+            if user_id and user_id != results[0]['id']:     # If auth'd user not included in results
+                results = [                                 # (because their account is private),
+                    {                                       # put them in first list position anyway
+                        'id':user_id,
+                        'username':user['name'],
+                        'address':user['address'],
+                        'lat':user['lat'],
+                        'long':user['long']
+                    },
+                    *results[:-1]
+                ]
             return {'users': results}       # NB: first user returned will be the auth'd user
     

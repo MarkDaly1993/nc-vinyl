@@ -1,4 +1,5 @@
 from routes.get_map_data import get_20_closest_users
+from tests.test_patch_is_public import make_token
 
 
 def test_get_20_closest_users_returns_list_of_users_with_location_data_if_not_authd(client):
@@ -23,9 +24,9 @@ def test_get_20_closest_users_checks_default_position_if_not_authd(client):
     assert result != None
 
 def test_get_map_data_with_authorised_user_returns_location_details(client):
-    token = client.post("api/auth/login", json={"email": "test_user_50@email.com", "password": "pwd"}).json()['token']
-    results = client.get("api/map",headers={'Authorization': f'Bearer {token}'}).json()['users']
-    assert results[0]['id'] == 51        # user 4 should register as closest to themselves; user 50 has id 51
+    auth_headers = {'Authorization': f'Bearer {make_token(51)}'}
+    results = client.get("api/map",headers=auth_headers).json()['users']
+    assert results[0]['id'] == 51        # user 50 should register as closest to themselves; user 50 has id 51
     nearest_ids = [r['id'] for r in results] 
     for x in range(21):
         assert x+41 in nearest_ids      # test that the nearest 20 users geographically are in the list
@@ -38,5 +39,21 @@ def test_get_map_data_assumes_default_location_given_invalid_token(client):
         assert 'long' in r.keys()
         assert 'lat' in r.keys()
 
+def test_get_map_data_returns_only_public_users(client):
+    auth_headers = {'Authorization': f'Bearer {make_token(50)}'}    # make users 50 and 52 private - closest to user 51
+    client.patch("/api/me/privacy", json={"is_public": False}, headers=auth_headers)
+    auth_headers = {'Authorization': f'Bearer {make_token(52)}'}
+    client.patch("/api/me/privacy", json={"is_public": False}, headers=auth_headers)
+    auth_headers = {'Authorization': f'Bearer {make_token(51)}'}
+    results = client.get("api/map",headers=auth_headers).json()['users']
+    assert not 52 in [r['id'] for r in results]
+    assert not 50 in [r['id'] for r in results]
+
+def test_get_map_data_returns_authd_user_at_start_of_list_even_when_their_account_is_private(client):
+    auth_headers = {'Authorization': f'Bearer {make_token(51)}'}    # make users 50 and 52 private - closest to user 51
+    client.patch("/api/me/privacy", json={"is_public": False}, headers=auth_headers)
+    results = client.get("api/map",headers=auth_headers).json()['users']
+    assert len(results) == 21
+    assert results[0]['id'] == 51
 
 
