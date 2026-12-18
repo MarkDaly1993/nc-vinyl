@@ -12,17 +12,16 @@ def get_feed():
     cursor = conn.cursor()
 
     cursor.execute(
-        """
-        SELECT urc.entry_id, u.username, urc.record_id, urc.date_added
-        FROM users_record_collections as urc
-    cursor.execute("""
-        SELECT urc.entry_id, u.username, u.id, urc.record_id, urc.date_added FROM users_record_collections as urc
-        JOIN users as u
-        ON u.id = urc.user_id
-        WHERE u.is_public
-        ORDER BY date_added DESC
-        LIMIT 5; 
-        """)  # Decide how many posts we want on feed, currently 5
+    """
+    SELECT urc.entry_id, u.username, u.id, urc.record_id, urc.date_added
+    FROM users_record_collections AS urc
+    JOIN users AS u
+    ON u.id = urc.user_id
+    WHERE u.is_public
+    ORDER BY urc.date_added DESC
+    LIMIT 5;
+    """
+)  # Decide how many posts we want on feed, currently 5 # Decide how many posts we want on feed, currently 5
 
     rows = cursor.fetchall()
     cursor.close()
