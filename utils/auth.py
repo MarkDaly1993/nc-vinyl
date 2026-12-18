@@ -35,3 +35,17 @@ def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(
         raise unauthorised
 
     return get_user_by_id(user_id)
+
+# utils/auth.py
+def get_optional_user_id(credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme)) -> int | None:
+    if credentials is None:
+        return None
+    try:
+        payload = jwt.decode(credentials.credentials, get_secret(), algorithms=[ALGORITHM])
+        return int(payload["sub"])
+    except (jwt.PyJWTError, KeyError, ValueError):
+        raise HTTPException(
+            status_code=401,
+            detail={"code": "Unauthorized", "message": "Invalid token"},
+            headers={"WWW-Authenticate": "Bearer"},
+        )
