@@ -43,7 +43,7 @@ def auth_register(body: RegisterRequest):
                 """INSERT INTO users
                 (name, email, password, username, address, lat, long, is_public)
                 VALUES
-                (%s, %s, %s, %s, %s, %s, %s)
+                (%s, %s, %s, %s, %s, %s, %s, %s)
                 RETURNING id, name, email, username, address, is_public;""",
                 (body.name,body.email,hashed,body.username,body.address,location.latitude,location.longitude, body.is_public),
             )

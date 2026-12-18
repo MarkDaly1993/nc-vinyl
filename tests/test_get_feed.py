@@ -11,7 +11,7 @@ def test_get_feed_returns_200_when_succesful(client):
 def test_get_feed_returns_correct_feed_item_stucture(client):
     response = client.get(path)
     assert len(response.json()) > 0
-    assert "user_id" in response.json()[0]
+    assert "user" in response.json()[0]
     assert "date_added" in response.json()[0]
     assert "vinyl" in response.json()[0]
 
