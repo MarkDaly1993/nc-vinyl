@@ -13,7 +13,9 @@ def get_feed():
 
     cursor.execute(
         """
-        SELECT * FROM users_record_collections
+        SELECT urc.entry_id, u.username, urc.record_id, urc.date_added FROM users_record_collections as urc
+        JOIN users as u
+        ON u.id = urc.user_id
         ORDER BY date_added DESC
         LIMIT 5; 
         """
@@ -26,7 +28,7 @@ def get_feed():
     feed_items = []
 
     for row in rows:
-        entry_id, user_id, record_id, date_added = row
+        entry_id, username, record_id, date_added = row
         try:
             vinyl = get_from_discogs(record_id)
         except HTTPException:
@@ -36,7 +38,7 @@ def get_feed():
 
         feed_items.append({
             "id": entry_id,
-            "user_id": user_id,
+            "user": username,
             "date_added": date_added,
             "vinyl": vinyl
         })

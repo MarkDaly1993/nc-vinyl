@@ -25,6 +25,7 @@ def create_database_tables(connection):
         address VARCHAR(255) NOT NULL,
         lat FLOAT(8),
         long FLOAT(8),
+        is_public BOOLEAN NOT NULL,
         favourites INT[],
         wishlist INT[]
     );""")
@@ -37,7 +38,8 @@ def create_database_tables(connection):
         FOREIGN KEY (user_id)
         REFERENCES users(id),
         record_id INT,
-        date_added TIMESTAMPTZ DEFAULT NOW()
+        date_added TIMESTAMPTZ DEFAULT NOW(),
+        CONSTRAINT unique_user_record UNIQUE (user_id, record_id)
     );"""
     )
 
@@ -59,7 +61,7 @@ def seed_data(file_path, connection):
 def seed_user_data(connection):
     users_data = seed_data(f"db/data/{test_data_prefix}users.json", connection)
     cursor= connection.cursor()
-    geolocator = Nominatim(user_agent="nc-vinyl")
+    geolocator = Nominatim(user_agent="nc-vinyl", timeout=10)
     test_coords_tracker = 0
     if os.getenv('ENV') == 'test':
         users = []
@@ -71,18 +73,19 @@ def seed_user_data(connection):
                 f'name{x}',
                 f'no. {x}, Testing House, Test Street, Test Town',
                 51.4779+test_coords_tracker,
-                -0.0015+test_coords_tracker
+                -0.0015+test_coords_tracker,
+                True
             ))
             test_coords_tracker += 1 # set coords manually for test data, to avoid reliance on external resource
 
-        statement = "INSERT INTO users (email, password, username, name, address, lat, long) VALUES (%s, %s, %s, %s, %s, %s, %s);"
+        statement = "INSERT INTO users (email, password, username, name, address, lat, long, is_public) VALUES (%s, %s, %s, %s, %s, %s, %s, %s);"
         cursor.executemany(statement, users)
     else:
         for user in users_data:
             location = geolocator.geocode(user["address"])
             coords = {'latitude':location.latitude,'longitude':location.longitude}
-            statement = "INSERT INTO users (email, password, username, name, address, lat, long) VALUES (%s, %s, %s, %s, %s, %s, %s);"
-            cursor.execute(statement, (user['email'], hash_password(user['password']), user['username'], user['name'], user['address'], coords['latitude'], coords['longitude']))
+            statement = "INSERT INTO users (email, password, username, name, address, lat, long, is_public) VALUES (%s, %s, %s, %s, %s, %s, %s, %s);"
+            cursor.execute(statement, (user['email'], hash_password(user['password']), user['username'], user['name'], user['address'], coords['latitude'], coords['longitude'], user['is_public']))
     cursor.close()
 
 def seed_user_collection(connection):
