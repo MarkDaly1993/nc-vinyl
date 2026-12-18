@@ -1,8 +1,10 @@
 import bcrypt
+from geopy.geocoders import Nominatim
 import psycopg
 from fastapi import APIRouter, HTTPException
 from db.connection import get_connection
 from pydantic import BaseModel
+from exceptions import AddressNotFoundError
 from utils.passwords import hash_password
 
 register_router = APIRouter(prefix="/auth", tags=["auth"])
@@ -26,16 +28,24 @@ def auth_register(body: RegisterRequest):
 
     hashed = hash_password(body.password)
 
+    geolocator = Nominatim(user_agent="nc-vinyl")
+    location = geolocator.geocode(body.address)
+
+    try:
+        loc = [location.longitude,location.latitude]
+    except:
+        raise AddressNotFoundError()
+ 
     conn = get_connection()
     cursor = conn.cursor()
     try:
         cursor.execute(
                 """INSERT INTO users
-                (name, email, password, username, address, is_public)
+                (name, email, password, username, address, lat, long, is_public)
                 VALUES
-                (%s, %s, %s, %s, %s, %s)
+                (%s, %s, %s, %s, %s, %s, %s, %s)
                 RETURNING id, name, email, username, address, is_public;""",
-                (body.username, body.name, body.email, hashed, body.address, body.is_public),
+                (body.name,body.email,hashed,body.username,body.address,location.latitude,location.longitude, body.is_public),
             )
     except psycopg.errors.UniqueViolation:
         conn.rollback()
