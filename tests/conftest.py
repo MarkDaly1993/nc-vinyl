@@ -43,10 +43,10 @@ def feed_test_data():
         INSERT INTO users_record_collections
         (user_id, record_id, date_added)
         VALUES
-        (1, 1001, '2026-12-16T14:30:00+00:00'),
-        (1, 1002, '2026-12-15T09:45:00+00:00'),
-        (1, 1111111111, '2026-12-17T18:20:00+00:00');
-    """) # update the timestamp of the final row to a time after your current day for testing to work
+        (1, 1001, '2099-12-16T14:30:00+00:00'),
+        (1, 1002, '2099-12-15T09:45:00+00:00'),
+        (1, 1111111111, '2099-12-17T18:20:00+00:00');
+    """)
     conn.commit()
 
     yield
