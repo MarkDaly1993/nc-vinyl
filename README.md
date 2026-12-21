@@ -17,8 +17,8 @@ The mobile app that uses this API lives here: [vinyl-app-fe](https://github.com/
 
 You need:
 
-- **Python 3.12 or newer** (the code uses f-strings that require it)
-- **PostgreSQL**, running locally, with the `psql` command available
+- **Python 3.12 or newer**
+- **PostgreSQL**, running locally, with the `psql` command available. The Postgres user you connect as must be allowed to create and drop databases.
 - A free **Discogs account** with API credentials (see below)
 - An internet connection, for Discogs and for geocoding the seeded users' addresses
 
@@ -51,6 +51,8 @@ You need:
    .venv\Scripts\Activate.ps1
    ```
 
+   If PowerShell refuses to run the activate script, see [Troubleshooting](#troubleshooting).
+
 3. Install the dependencies:
 
    ```bash
@@ -69,7 +71,19 @@ psql -d postgres -f db/setup.sql
 
 ## Environment variables
 
-The app reads its settings from files named `.env.<ENV>`. They are listed in `.gitignore`, so you have to create them yourself. `.env.example` shows every variable.
+The app reads its settings from files named `.env.<ENV>`. They are listed in `.gitignore`, so you have to create them yourself. Copy the template, then fill it in:
+
+```bash
+cp .env.example .env.development
+cp .env.example .env.test
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env.development
+Copy-Item .env.example .env.test
+```
 
 Generate a secret for signing tokens:
 
@@ -91,6 +105,8 @@ DISCOGSUSERAGENT=<your-user-agent>
 JWT_SECRET=<the-secret-you-generated>
 ```
 
+Write each value directly after the `=`, with no spaces around it and no quotes. Remove the `# ...` comment before saving, since some parsers keep it as part of the value.
+
 **`.env.test`** has the same variables, but points at the test database:
 
 ```
@@ -109,13 +125,15 @@ This creates the `users` and `users_record_collections` tables and fills them fr
 
 Seeding looks up each user's address with Nominatim, so it needs an internet connection and takes a moment. Re-running it **wipes and recreates** both tables.
 
+The seeded users' emails and plain-text passwords are in `db/data/users.json`. Use one of them to log in when you try the API.
+
 ## Running the API
 
 ```bash
 uvicorn main:app --reload
 ```
 
-The API runs at `http://127.0.0.1:8000`. Interactive documentation is at `http://127.0.0.1:8000/docs`.
+The API runs at `http://127.0.0.1:8000`. Interactive documentation is at `http://127.0.0.1:8000/docs`. Run the command from the project root.
 
 ## Connecting to the frontend
 
@@ -133,15 +151,23 @@ Then find your computer's local IP address:
 
 In the frontend project, set `EXPO_PUBLIC_API_URL` in its `.env` to `http://<your-ip>:8000`, and make sure the phone is on the same Wi-Fi network. See the [frontend README](https://github.com/EvieWillems/vinyl-app-fe) for details.
 
+> The server runs with `debug=True` and allows requests from any origin. That suits local development, but is not a production configuration.
+
 ## Authentication
 
-Register or log in to get a JWT, then send it on protected requests:
+Register, then log in to get a JWT. Registering returns `201` but does not log you in. Send the token on protected requests:
 
 ```
 Authorization: Bearer <token>
 ```
 
-Tokens expire after **1 hour**. Requests with a missing or invalid token to a protected endpoint return `401`.
+For example:
+
+```bash
+curl http://127.0.0.1:8000/api/me -H "Authorization: Bearer <token>"
+```
+
+Tokens expire after **1 hour**. A missing or invalid token on a protected endpoint returns `401`. On endpoints marked "optional" below, leaving the token out is fine, but sending an invalid or expired one also returns `401`.
 
 ## Endpoints
 
@@ -156,11 +182,21 @@ All routes are under `/api`. The full request and response shapes are in the int
 | `POST` | `/api/me/collection` | required | Add a record to your collection |
 | `GET` | `/api/users` | none | List users |
 | `GET` | `/api/users/{user_id}` | none | Get one user |
-| `GET` | `/api/{id}/collection` | optional | A user's collection (private collections are only visible to their owner) |
+| `GET` | `/api/users/{id}/collection` | optional | A user's collection (private collections are only visible to their owner) |
 | `GET` | `/api/feed` | none | Recent additions to collections |
 | `GET` | `/api/map` | optional | Nearby public users for the map |
 | `GET` | `/api/records/{record_id}` | none | Details of a record (from Discogs) |
-| `GET` | `/api/barcode/{barcode}` | none | Look up records by barcode (at least 7 digits) |
+| `GET` | `/api/barcode/{barcode}` | none | Look up records by barcode (more than 7 digits) |
+
+### Errors
+
+Invalid request bodies or parameters return `400` with:
+
+```json
+{ "code": "400", "message": "Invalid Entry" }
+```
+
+Other errors raised by the routes, such as a missing user (`404`) or an invalid user ID (`400`), use FastAPI's default shape: `{ "detail": "<message>" }`.
 
 ## Running the tests
 
@@ -170,7 +206,7 @@ Make sure the test database exists (see [Database setup](#database-setup)) and `
 pytest
 ```
 
-The tests set `ENV=test` themselves and reseed the test database before every test, so never point `.env.test` at your development database.
+The tests set `ENV=test` themselves and reseed the test database before every test, so never point `.env.test` at your development database. The test seed uses generated users with fixed coordinates, so the tests don't need Nominatim.
 
 ## Project structure
 
@@ -179,6 +215,7 @@ main.py             App setup, routers and error handling
 routes/             One file per endpoint
 models/             Database queries
 custom_types/       Pydantic models for users and records
+exceptions.py       Custom exceptions
 db/
 ├── connection.py   Database connection
 ├── seed.py         Creates tables and seeds data
@@ -193,6 +230,8 @@ tests/              pytest test suite
 - **`JWT_SECRET NOT FOUND`**: add `JWT_SECRET` to `.env.development` (and `.env.test` for tests).
 - **`PGDATABASE has not been set`**: the `.env.<ENV>` file is missing or empty, or you started the app from a different folder. Run everything from the project root.
 - **Connection refused / authentication failed**: check that PostgreSQL is running and that `PGUSER`, `PGPASSWORD`, `PGHOST` and `PGPORT` are right.
+- **`permission denied to create database`** when running `setup.sql`: connect with a Postgres user that can create databases, e.g. `psql -U postgres -d postgres -f db/setup.sql`.
 - **Discogs errors (`401` or `502`)**: check `DISCOGSKEY`, `DISCOGSSECRET` and `DISCOGSUSERAGENT`.
 - **The phone can't reach the API**: start Uvicorn with `--host 0.0.0.0`, use your computer's IP (not `localhost`), and check that your firewall allows port 8000.
 - **Seeding fails or hangs**: it geocodes addresses online. Check your connection and try again, since Nominatim limits how fast it can be queried.
+- **PowerShell says running scripts is disabled** when activating the virtual environment: run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then activate again.
