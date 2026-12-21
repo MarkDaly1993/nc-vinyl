@@ -47,9 +47,9 @@ def test_get_collection_doesnt_return_private_users_collection(client):
     response = client.get("/api/users/1/collection")
     assert len(response.json()['collection']) == 3
     client.patch("/api/me/privacy", json={"is_public": False}, headers=auth_headers)
-    response = client.get("/api/users/1/collection")
-    assert response.status_code == 401
-    assert response.json()['detail'] == 'Unauthorised: Private user profile'
+    response_2 = client.get("/api/users/1/collection")
+    assert response_2.status_code == 401
+    assert response_2.json()['detail'] == 'Unauthorised: Private user profile'
 
 def test_get_collection_DOES_return_private_user_collection_when_they_are_the_logged_in_user(client):
     auth_headers = {'Authorization': f'Bearer {make_token(1)}'}
