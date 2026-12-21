@@ -17,6 +17,7 @@ def seed_test_db():
     connection = get_connection() 
     try:
         seed(connection)
+        connection.commit()
     finally:
         connection.close()
 

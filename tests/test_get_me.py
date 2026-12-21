@@ -19,6 +19,7 @@ def test_me_returns_current_user(client):
     assert user["user_id"] == 1
     assert "username" in user
     assert "email" in user
+    assert "is_public" in user
 
 
 def test_me_without_token_returns_401(client):
