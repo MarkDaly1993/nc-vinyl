@@ -46,5 +46,141 @@
     "password": "password123",
     "address": "Glasgow, UK",
     "is_public": true
+  },
+  {
+    "name": "Amara Osei",
+    "email": "amaraosei@fakemail.com",
+    "username": "amaraosei",
+    "password": "fakepass01",
+    "address": "Shoreditch, London, UK",
+    "is_public": true
+  },
+  {
+    "name": "Ben Carter",
+    "email": "bencarter88@lookout.com",
+    "username": "bencarter",
+    "password": "fakepass02",
+    "address": "Shoreditch, London, UK",
+    "is_public": false
+  },
+  {
+    "name": "Leila Haddad",
+    "email": "leilahaddad@fakemail.com",
+    "username": "leilahaddad",
+    "password": "fakepass03",
+    "address": "Hackney, London, UK",
+    "is_public": true
+  },
+  {
+    "name": "Tom Whitfield",
+    "email": "tomwhitfield@lookout.com",
+    "username": "tomwhitfield",
+    "password": "fakepass04",
+    "address": "Hackney, London, UK",
+    "is_public": true
+  },
+  {
+    "name": "Priya Nair",
+    "email": "priyanair@fakemail.com",
+    "username": "priyanair",
+    "password": "fakepass05",
+    "address": "Camden, London, UK",
+    "is_public": false
+  },
+  {
+    "name": "Sam Okafor",
+    "email": "samokafor@lookout.com",
+    "username": "samokafor",
+    "password": "fakepass06",
+    "address": "Camden, London, UK",
+    "is_public": true
+  },
+  {
+    "name": "Olivia Brooks",
+    "email": "oliviabrooks@fakemail.com",
+    "username": "oliviabrooks",
+    "password": "fakepass07",
+    "address": "Brixton, London, UK",
+    "is_public": true
+  },
+  {
+    "name": "Marcus Hill",
+    "email": "marcushill@lookout.com",
+    "username": "marcushill",
+    "password": "fakepass08",
+    "address": "Brixton, London, UK",
+    "is_public": true
+  },
+  {
+    "name": "Chloe Reyes",
+    "email": "chloereyes@fakemail.com",
+    "username": "chloereyes",
+    "password": "fakepass09",
+    "address": "Peckham, London, UK",
+    "is_public": false
+  },
+  {
+    "name": "Daniel Park",
+    "email": "danielpark@lookout.com",
+    "username": "danielpark",
+    "password": "fakepass10",
+    "address": "Peckham, London, UK",
+    "is_public": true
+  },
+  {
+    "name": "Hannah Lewis",
+    "email": "hannahlewis@fakemail.com",
+    "username": "hannahlewis",
+    "password": "fakepass11",
+    "address": "Islington, London, UK",
+    "is_public": true
+  },
+  {
+    "name": "Kofi Mensah",
+    "email": "kofimensah@lookout.com",
+    "username": "kofimensah",
+    "password": "fakepass12",
+    "address": "Islington, London, UK",
+    "is_public": true
+  },
+  {
+    "name": "Rosie Cavendish",
+    "email": "rosiecavendish@fakemail.com",
+    "username": "rosiecavendish",
+    "password": "fakepass13",
+    "address": "Shoreditch, London, UK",
+    "is_public": true
+  },
+  {
+    "name": "Ethan Walsh",
+    "email": "ethanwalsh@lookout.com",
+    "username": "ethanwalsh",
+    "password": "fakepass14",
+    "address": "Hackney, London, UK",
+    "is_public": false
+  },
+  {
+    "name": "Nadia Qureshi",
+    "email": "nadiaqureshi@fakemail.com",
+    "username": "nadiaqureshi",
+    "password": "fakepass15",
+    "address": "Camden, London, UK",
+    "is_public": true
+  },
+  {
+    "name": "Callum Byrne",
+    "email": "callumbyrne@lookout.com",
+    "username": "callumbyrne",
+    "password": "fakepass16",
+    "address": "Northern Quarter, Manchester, UK",
+    "is_public": true
+  },
+  {
+    "name": "Jess Patel",
+    "email": "jesspatel@fakemail.com",
+    "username": "jesspatel",
+    "password": "fakepass17",
+    "address": "Northern Quarter, Manchester, UK",
+    "is_public": false
   }
 ]
