@@ -28,3 +28,11 @@ def get_user_email(user_id: int):
         row = curs.fetchone()
     conn.close()
     return row[0] if row else None
+
+def get_user_privacy_status(user_id: int):
+    conn = get_connection()
+    with conn.cursor() as curs:
+        curs.execute("SELECT is_public FROM users WHERE id = %s;", (user_id,))
+        row = curs.fetchone()
+    conn.close()
+    return row[0] if row else None
