@@ -38,7 +38,8 @@ def get_20_closest_users(user_id=Depends(get_optional_user_id)):
                         'username':user['name'],
                         'address':user['address'],
                         'lat':user['lat'],
-                        'long':user['long']
+                        'long':user['long'],
+                        'public': False
                     },
                     *results[:-1]
                 ]
