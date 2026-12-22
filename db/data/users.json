@@ -4,7 +4,7 @@
     "email": "johndoe123@fakemail.com",
     "username": "johndoe",
     "password": "password123",
-    "address": "Cambridge, UK",
+    "address": "Fitzwilliam Museum, Cambridge, UK",
     "is_public": true
   },
   {
@@ -12,7 +12,7 @@
     "email": "janedoe123@fakemail.com",
     "username": "janedoe",
     "password": "fakepassword",
-    "address": "Bristol, UK",
+    "address": "Bristol Museum & Art Gallery, Bristol, UK",
     "is_public": true
   },
   {
@@ -20,7 +20,7 @@
     "email": "mannguy@lookout.com",
     "username": "guymann",
     "password": "23july2005",
-    "address": "Edinburgh, UK",
+    "address": "National Museum of Scotland, Edinburgh, UK",
     "is_public": true
   },
   {
@@ -28,7 +28,7 @@
     "email": "justintime29@fakemail.com",
     "username": "justintime",
     "password": "password",
-    "address": "Liverpool, UK",
+    "address": "World Museum, Liverpool, UK",
     "is_public": true
   },
   {
@@ -36,7 +36,7 @@
     "email": "barbdwyer@lookout.com",
     "username": "barbaradwyer",
     "password": "password123",
-    "address": "Manchester, UK",
+    "address": "Central Library, Manchester, UK",
     "is_public": true
   },
   {
@@ -44,7 +44,7 @@
     "email": "paigeturner@fakemail.com",
     "username": "paigeturner",
     "password": "password123",
-    "address": "Glasgow, UK",
+    "address": "The Mitchell Library, Glasgow, UK",
     "is_public": true
   },
   {
@@ -52,7 +52,7 @@
     "email": "amaraosei@fakemail.com",
     "username": "amaraosei",
     "password": "fakepass01",
-    "address": "Shoreditch, London, UK",
+    "address": "Shoreditch Town Hall, London, UK",
     "is_public": true
   },
   {
@@ -60,7 +60,7 @@
     "email": "bencarter88@lookout.com",
     "username": "bencarter",
     "password": "fakepass02",
-    "address": "Shoreditch, London, UK",
+    "address": "Rich Mix, London, UK",
     "is_public": false
   },
   {
@@ -68,7 +68,7 @@
     "email": "leilahaddad@fakemail.com",
     "username": "leilahaddad",
     "password": "fakepass03",
-    "address": "Hackney, London, UK",
+    "address": "Hackney Town Hall, London, UK",
     "is_public": true
   },
   {
@@ -76,7 +76,7 @@
     "email": "tomwhitfield@lookout.com",
     "username": "tomwhitfield",
     "password": "fakepass04",
-    "address": "Hackney, London, UK",
+    "address": "Hackney Empire, London, UK",
     "is_public": true
   },
   {
@@ -84,7 +84,7 @@
     "email": "priyanair@fakemail.com",
     "username": "priyanair",
     "password": "fakepass05",
-    "address": "Camden, London, UK",
+    "address": "Roundhouse, London, UK",
     "is_public": false
   },
   {
@@ -92,7 +92,7 @@
     "email": "samokafor@lookout.com",
     "username": "samokafor",
     "password": "fakepass06",
-    "address": "Camden, London, UK",
+    "address": "Electric Ballroom, London, UK",
     "is_public": true
   },
   {
@@ -100,7 +100,7 @@
     "email": "oliviabrooks@fakemail.com",
     "username": "oliviabrooks",
     "password": "fakepass07",
-    "address": "Brixton, London, UK",
+    "address": "Black Cultural Archives, London, UK",
     "is_public": true
   },
   {
@@ -108,7 +108,7 @@
     "email": "marcushill@lookout.com",
     "username": "marcushill",
     "password": "fakepass08",
-    "address": "Brixton, London, UK",
+    "address": "Ritzy Cinema, London, UK",
     "is_public": true
   },
   {
@@ -116,7 +116,7 @@
     "email": "chloereyes@fakemail.com",
     "username": "chloereyes",
     "password": "fakepass09",
-    "address": "Peckham, London, UK",
+    "address": "Peckham Library, London, UK",
     "is_public": false
   },
   {
@@ -124,7 +124,7 @@
     "email": "danielpark@lookout.com",
     "username": "danielpark",
     "password": "fakepass10",
-    "address": "Peckham, London, UK",
+    "address": "Peckhamplex, London, UK",
     "is_public": true
   },
   {
@@ -132,7 +132,7 @@
     "email": "hannahlewis@fakemail.com",
     "username": "hannahlewis",
     "password": "fakepass11",
-    "address": "Islington, London, UK",
+    "address": "Islington Town Hall, London, UK",
     "is_public": true
   },
   {
@@ -140,7 +140,7 @@
     "email": "kofimensah@lookout.com",
     "username": "kofimensah",
     "password": "fakepass12",
-    "address": "Islington, London, UK",
+    "address": "Almeida Theatre, London, UK",
     "is_public": true
   },
   {
@@ -148,7 +148,7 @@
     "email": "rosiecavendish@fakemail.com",
     "username": "rosiecavendish",
     "password": "fakepass13",
-    "address": "Shoreditch, London, UK",
+    "address": "Shoreditch Library, London, UK",
     "is_public": true
   },
   {
@@ -156,7 +156,7 @@
     "email": "ethanwalsh@lookout.com",
     "username": "ethanwalsh",
     "password": "fakepass14",
-    "address": "Hackney, London, UK",
+    "address": "Hackney Picturehouse, London, UK",
     "is_public": false
   },
   {
@@ -164,7 +164,7 @@
     "email": "nadiaqureshi@fakemail.com",
     "username": "nadiaqureshi",
     "password": "fakepass15",
-    "address": "Camden, London, UK",
+    "address": "The Jazz Cafe, London, UK",
     "is_public": true
   },
   {
@@ -172,7 +172,7 @@
     "email": "callumbyrne@lookout.com",
     "username": "callumbyrne",
     "password": "fakepass16",
-    "address": "Northern Quarter, Manchester, UK",
+    "address": "Manchester Craft and Design Centre, Manchester, UK",
     "is_public": true
   },
   {
@@ -180,7 +180,7 @@
     "email": "jesspatel@fakemail.com",
     "username": "jesspatel",
     "password": "fakepass17",
-    "address": "Northern Quarter, Manchester, UK",
+    "address": "Band on the Wall, Manchester, UK",
     "is_public": false
   }
 ]
