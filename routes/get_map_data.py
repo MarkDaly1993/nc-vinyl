@@ -31,13 +31,12 @@ def get_20_closest_users(user_id=Depends(get_optional_user_id)):
                 (coords['long'],coords['lat'])
             )
             results = cursor.fetchall()
-            for user in results:
-                print(user['id'])
+
             if user_id and user_id != results[0]['id']:     # If auth'd user not included in results
                 results = [                                 # (because their account is private),
                     {                                       # put them in first list position anyway
                         'id':user_id,
-                        'username':user['name'],
+                        'username':user['username'],
                         'address':user['address'],
                         'lat':user['lat'],
                         'long':user['long'],
