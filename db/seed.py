@@ -3,15 +3,12 @@ import os
 import json
 from db.connection import get_connection
 from utils.passwords import hash_password
-from dotenv import load_dotenv
+
 from geopy.geocoders import Nominatim
-from geopy.extra.rate_limiter import RateLimiter
 
 env = os.getenv("ENV", "development")
-load_dotenv(f".env.{env}")
+
 test_data_prefix = "test_" if env == "test" else ""
-print("Environment:", env)
-print("User agent:", repr(os.getenv("GEOPYUSERAGENT")))
 
 
 def create_database_tables(connection):
@@ -52,7 +49,7 @@ def drop_tables_if_they_exist(connection):
     cursor = connection.cursor()
     cursor.execute("DROP TABLE IF EXISTS users_record_collections")
     cursor.execute("DROP TABLE IF EXISTS users")
-    cursor.close()
+    cursor.close
 
 def seed_data(file_path, connection):
     cursor= connection.cursor()
@@ -64,12 +61,9 @@ def seed_data(file_path, connection):
 def seed_user_data(connection):
     users_data = seed_data(f"db/data/{test_data_prefix}users.json", connection)
     cursor= connection.cursor()
-    geolocator = Nominatim(user_agent=os.getenv("GEOPYUSERAGENT"), timeout=20)
-    geocode = RateLimiter(geolocator.geocode,
-                          min_delay_seconds=1, # if still failing, extend min delay
-                          swallow_exceptions=False)
+    geolocator = Nominatim(user_agent="nc-vinyl", timeout=10)
     test_coords_tracker = 0
-    if env == 'test':
+    if os.getenv('ENV') == 'test':
         users = []
         for x in range(100):
             users.append((
@@ -88,7 +82,7 @@ def seed_user_data(connection):
         cursor.executemany(statement, users)
     else:
         for user in users_data:
-            location = geocode(user["address"])
+            location = geolocator.geocode(user["address"])
             coords = {'latitude':location.latitude,'longitude':location.longitude}
             statement = "INSERT INTO users (email, password, username, name, address, lat, long, is_public) VALUES (%s, %s, %s, %s, %s, %s, %s, %s);"
             cursor.execute(statement, (user['email'], hash_password(user['password']), user['username'], user['name'], user['address'], coords['latitude'], coords['longitude'], user['is_public']))
