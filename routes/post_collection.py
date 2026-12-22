@@ -10,7 +10,7 @@ from utils.auth import get_current_user
 post_collection_router = APIRouter()
 
 class CreateCollection(BaseModel):
-    record_id: int
+    id: int
 
 class CollectionEntry(BaseModel):
     entry_id: int
@@ -23,7 +23,7 @@ def post_collection(body: CreateCollection, user=Depends(get_current_user) ) -> 
 
     user_id = user["user_id"]
 
-    vinyl = get_from_discogs(body.record_id)
+    vinyl = get_from_discogs(body.id)
     if vinyl is None:
         raise HTTPException(status_code=404, detail="Record not found")
 
@@ -35,7 +35,7 @@ def post_collection(body: CreateCollection, user=Depends(get_current_user) ) -> 
                     """INSERT INTO users_record_collections (user_id, record_id)
                     VALUES (%s, %s)
                     RETURNING entry_id, user_id, date_added;""",
-                    (user_id, vinyl.record_id),
+                    (user_id, vinyl.id),
                 )
                 row = crsr.fetchone()
     except UniqueViolation:

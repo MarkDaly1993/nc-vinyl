@@ -8,9 +8,9 @@ class Vinyl(BaseModel):
     year: int | None = None
     country: str | None = None
     genres: list[str] = Field(default_factory=list)
-    cover_url: str | None = None
-    thumb_url: str | None = None
-    record_id: int
+    cover_image: str | None = None
+    thumb: str | None = None
+    id: int
 
     @classmethod
     def from_discogs(cls, data: dict[str, Any]) -> "Vinyl":
@@ -24,9 +24,9 @@ class Vinyl(BaseModel):
             year=data.get("year") or None,
             country=data.get("country"),
             genres=data.get("genres", []),
-            cover_url=primary["uri"] if primary else None,
-            thumb_url=data.get("thumb") or None,
-            record_id=data.get("id"),
+            cover_image=primary["uri"] if primary else None,
+            thumb=data.get("thumb") or None,
+            id=data.get("id"),
         )
 
 class Track(BaseModel):
