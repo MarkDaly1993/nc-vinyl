@@ -19,12 +19,13 @@ load_dotenv(".env.development")
 
 key = os.getenv("DISCOGSKEY")
 secret = os.getenv("DISCOGSSECRET")
+useragent = os.getenv("DISCOGSUSERAGENT")
 
 def fetch_discogs_release(release_id: int) -> dict:
     """Fetches raw Discogs /releases/{id} JSON"""
     url = f"https://api.discogs.com/releases/{release_id}"
     headers = {
-        "User-Agent": "exiiraVinyl/0.1",
+        "User-Agent": useragent,
         "Authorization": f"Discogs key={key}, secret={secret}",
     }
 
