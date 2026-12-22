@@ -86,8 +86,17 @@ def seed_user_data(connection):
         cursor.executemany(statement, users)
     else:
         for user in users_data:
-            location = geocode(user["address"])
-            coords = {'latitude':location.latitude,'longitude':location.longitude}
+            location = None
+            coords = None
+            try:
+                location = geocode(user["address"])
+                coords = {'latitude':location.latitude,'longitude':location.longitude}
+            except AttributeError:
+                try:
+                    location = geocode(''.join(user["address"].split(',')[1:]))
+                    coords = {'latitude':location.latitude,'longitude':location.longitude}
+                except:
+                    continue
             statement = "INSERT INTO users (email, password, username, name, address, lat, long, is_public) VALUES (%s, %s, %s, %s, %s, %s, %s, %s);"
             cursor.execute(statement, (user['email'], hash_password(user['password']), user['username'], user['name'], user['address'], coords['latitude'], coords['longitude'], user['is_public']))
     cursor.close()
